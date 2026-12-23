@@ -1,0 +1,74 @@
+{
+    "villes_favorites": [
+        "Tunis",
+        "Sousse",
+        "?"
+    ],
+    "derniere_ville": "Tunis",
+    "cache_mouaqit": {},
+    "ayas_favorites": [],
+    "cache_manasikat": {
+        "timestamp": "2026-12-24T00:13:40.601604",
+        "liste": [
+            {
+                "nom": "Al-Isra wa Al-Mi'raj",
+                "date": "05/01/2027",
+                "jours": 12
+            },
+            {
+                "nom": "Début du Ramadan",
+                "date": "08/02/2027",
+                "jours": 46
+            },
+            {
+                "nom": "Laylat al-Qadr (probable)",
+                "date": "06/03/2027",
+                "jours": 72
+            },
+            {
+                "nom": "Aïd al-Fitr",
+                "date": "09/03/2027",
+                "jours": 75
+            },
+            {
+                "nom": "Jour d'Arafat",
+                "date": "15/05/2027",
+                "jours": 142
+            },
+            {
+                "nom": "Aïd al-Adha",
+                "date": "16/05/2027",
+                "jours": 143
+            },
+            {
+                "nom": "Ras Al-Am (Nouvel An Hégirien)",
+                "date": "06/06/2027",
+                "jours": 164
+            },
+            {
+                "nom": "Ashura",
+                "date": "15/06/2027",
+                "jours": 173
+            },
+            {
+                "nom": "Mawlid (Naissance du Prophète)",
+                "date": "14/08/2027",
+                "jours": 233
+            }
+        ]
+    },
+    "cache_asma": null,
+    "position_actuelle": {
+        "lat": 35.612,
+        "lon": 10.055,
+        "ville": "Reqada (Kairouan Sud), Kairouan",
+        "pays": "Tunisie",
+        "fuseau": "Local"
+    },
+    "notifications": {
+        "actif": true,
+        "delai_minutes": 35,
+        "son": true,
+        "prieres_notifiees": []
+    }
+}
