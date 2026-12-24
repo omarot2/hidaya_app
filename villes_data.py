@@ -1,5 +1,5 @@
 # ===== DONNÉES GÉOGRAPHIQUES : AFRIQUE + EUROPE =====
-
+from tunisia_date import TUNISIE 
 AFRIQUE = {
     "Tunisie": {
         "Kairouan": {
@@ -181,4 +181,7 @@ MONDE = {
     "🌎 Amérique du Nord": AMERIQUE_NORD,
     "🌎 Amérique du Sud": AMERIQUE_SUD,
     "🌏 Océanie": OCEANIE,
+    
 }
+AFRIQUE["Tunisie"] = TUNISIE
+MONDE["🌍 Afrique"] = AFRIQUE

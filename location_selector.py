@@ -73,7 +73,8 @@ def render_location_selector(donnees, sauvegarder_donnees):
     regions_dict = pays_dict[pays]
     regions_liste = list(regions_dict.keys())
     if "sel_region" not in st.session_state or st.session_state["sel_region"] not in regions_liste:
-        st.session_state["sel_region"] = "Kairouan" if "Kairouan" in regions_liste else regions_liste[0]
+        st.session_state["sel_region"] = regions_liste[0]
+
 
     region = st.selectbox(
         "3️⃣ Gouvernorat / Région / الولاية",
@@ -87,7 +88,7 @@ def render_location_selector(donnees, sauvegarder_donnees):
     villes_dict = regions_dict[region]
     villes_liste = list(villes_dict.keys())
     if "sel_ville" not in st.session_state or st.session_state["sel_ville"] not in villes_liste:
-        st.session_state["sel_ville"] = "Reqada (Kairouan Sud)" if "Reqada (Kairouan Sud)" in villes_liste else villes_liste[0]
+        st.session_state["sel_ville"] = villes_liste[0]
 
     ville = st.selectbox(
         "4️⃣ Délégation / Ville / المعتمدية",
