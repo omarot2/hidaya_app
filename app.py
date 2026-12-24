@@ -336,7 +336,7 @@ with tab4:
         else:
             st.info(f"🌕 **{b['nom']}** — dans **{b['jours']}** jour(s) · {b['date']} ({b['hijri']})")
 
-# ===== TAB 5 : MOSQUÉES =====
+# ===== TAB 5 : MOSQUÉES (AMÉLIORÉ) =====
 with tab5:
     st.subheader("🕌 Mosquées proches de vous")
     if not st.session_state.position:
@@ -344,27 +344,39 @@ with tab5:
     else:
         p = st.session_state.position
         st.caption(f"📍 Autour de **{p.get('ville','?')}** ({p['lat']:.4f}, {p['lon']:.4f})")
-        rayon = st.slider("Rayon de recherche (mètres)", 500, 10000, 3000, 500)
+
+        rayon = st.slider("Rayon de recherche (mètres)", 500, 20000, 5000, 500, key="mosq_rayon_slider")
 
         if st.button("🔍 Chercher les mosquées proches", key="btn_mosq"):
-            with st.spinner(f"Recherche dans {rayon}m (peut prendre 5-10s)..."):
-                st.session_state["mosq_res"] = trouver_mosquees_proches(p["lat"], p["lon"], rayon)
+            with st.spinner(f"Recherche dans {rayon}m (peut prendre 5-15s)..."):
+                res = trouver_mosquees_proches(p["lat"], p["lon"], rayon)
+                st.session_state["mosq_res"] = res
+                st.session_state["mosq_rayon"] = rayon
 
         mosq = st.session_state.get("mosq_res", [])
         if mosq:
-            st.success(f"✅ {len(mosq)} mosquée(s) trouvée(s)")
-            for i, m in enumerate(mosq[:20], 1):
+            st.success(f"✅ {len(mosq)} mosquée(s) trouvée(s) dans un rayon de {st.session_state.get('mosq_rayon', 5000)}m")
+            for i, m in enumerate(mosq[:30], 1):
                 dist = f"{m['distance_m']} m" if m["distance_m"] < 1000 else f"{m['distance_m']/1000:.2f} km"
                 emoji = "🥇" if i == 1 else ("🥈" if i == 2 else ("🥉" if i == 3 else "🕌"))
                 with st.expander(f"{emoji} #{i} — **{m['nom']}** ({dist})", expanded=(i == 1)):
                     st.write(f"📍 Distance : **{dist}** · `{m['lat']:.5f}, {m['lon']:.5f}`")
-                    if m["adresse"]:
+                    if m.get("adresse"):
                         st.write(f"🏠 {m['adresse']}")
-                    if m["telephone"]:
+                    if m.get("telephone"):
                         st.write(f"📞 {m['telephone']}")
+                    if m.get("site"):
+                        st.write(f"🌐 {m['site']}")
                     st.markdown(f"[🗺️ Ouvrir dans Google Maps](https://www.google.com/maps?q={m['lat']},{m['lon']})")
         elif "mosq_res" in st.session_state:
-            st.warning("Aucune mosquée trouvée dans ce rayon (ou API Overpass inaccessible). Essayez un rayon plus grand.")
+            st.warning(
+                f"⚠️ Aucune mosquée trouvée dans un rayon de {st.session_state.get('mosq_rayon', 5000)}m "
+                f"autour de **{p.get('ville', '?')}**.\n\n"
+                "💡 Conseils :\n"
+                "- Essayez un rayon plus grand (5000m à 10000m).\n"
+                "- Vérifiez votre position dans la barre latérale (ex: Kairouan ville pour plus de résultats).\n"
+                "- L'API OpenStreetMap peut être temporairement lente ; réessayez dans quelques secondes."
+            )
 
 # ===== TAB 6 : CORAN =====
 with tab6:
