@@ -135,15 +135,37 @@ with tab1:
 
             bloc_countdown(data["prieres"])
 
-            cols = st.columns(3)
-            prieres_liste = [
-                ("Fajr", "🌙"), ("Lever", "🌅"), ("Dhuhr", "☀️"),
-                ("Asr", "🌤️"), ("Maghrib", "🌆"), ("Isha", "🌃")
-            ]
-            for i, (nom_p, emoji) in enumerate(prieres_liste):
-                heure = data["prieres"].get(nom_p, data["prieres"].get("Sunrise", "?"))
-                with cols[i % 3]:
-                    st.metric(f"{emoji} {nom_p}", heure)
+
+            prieres_ordre = [
+    ("Fajr", "🌙", "Aube"),
+    ("Lever", "🌅", "Lever du soleil"),
+    ("Dhuhr", "☀️", "Midi"),
+    ("Asr", "🌤️", "Après-midi"),
+    ("Maghrib", "🌆", "Coucher"),
+    ("Isha", "🌃", "Nuit"),
+]
+
+st.markdown("### 🕌 Horaires de la journée")
+for nom_p, emoji, desc in prieres_ordre:
+    heure = data["prieres"].get(nom_p, data["prieres"].get("Sunrise", "?"))
+    st.markdown(
+        f"""
+        <div style="display:flex; justify-content:space-between; align-items:center;
+                    padding:12px 16px; margin:6px 0; border-radius:10px;
+                    background:#1e2a38; border-left:4px solid #f5b041;">
+          <div style="font-size:18px; font-weight:bold; color:#f5b041;">
+            {emoji} {nom_p}
+          </div>
+          <div style="font-size:16px; color:#bbb;">{desc}</div>
+          <div style="font-size:22px; font-weight:bold; color:#2ecc71;">
+            {heure}
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+        
 
 # ===== TAB 2 : MONDE =====
 with tab2:
