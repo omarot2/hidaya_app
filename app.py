@@ -116,6 +116,7 @@ tab1, tab2, tab3, tab4, tab5, tab6, tab7 = st.tabs([
 ])
 
 # ===== TAB 1 : PRIÈRES =====
+# ===== TAB 1 : PRIÈRES =====
 with tab1:
     if not st.session_state.position:
         st.warning("⚠️ Choisissez une localisation dans la barre latérale.")
@@ -135,35 +136,34 @@ with tab1:
 
             bloc_countdown(data["prieres"])
 
-
             prieres_ordre = [
-    ("Fajr", "🌙", "Aube"),
-    ("Lever", "🌅", "Lever du soleil"),
-    ("Dhuhr", "☀️", "Midi"),
-    ("Asr", "🌤️", "Après-midi"),
-    ("Maghrib", "🌆", "Coucher"),
-    ("Isha", "🌃", "Nuit"),
-]
+                ("Fajr", "🌙", "Aube"),
+                ("Lever", "🌅", "Lever du soleil"),
+                ("Dhuhr", "☀️", "Midi"),
+                ("Asr", "🌤️", "Après-midi"),
+                ("Maghrib", "🌆", "Coucher"),
+                ("Isha", "🌃", "Nuit"),
+            ]
 
-st.markdown("### 🕌 Horaires de la journée")
-for nom_p, emoji, desc in prieres_ordre:
-    heure = data["prieres"].get(nom_p, data["prieres"].get("Sunrise", "?"))
-    st.markdown(
-        f"""
-        <div style="display:flex; justify-content:space-between; align-items:center;
-                    padding:12px 16px; margin:6px 0; border-radius:10px;
-                    background:#1e2a38; border-left:4px solid #f5b041;">
-          <div style="font-size:18px; font-weight:bold; color:#f5b041;">
-            {emoji} {nom_p}
-          </div>
-          <div style="font-size:16px; color:#bbb;">{desc}</div>
-          <div style="font-size:22px; font-weight:bold; color:#2ecc71;">
-            {heure}
-          </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+            st.markdown("### 🕌 Horaires de la journée")
+            for nom_p, emoji, desc in prieres_ordre:
+                heure = data["prieres"].get(nom_p, data["prieres"].get("Sunrise", "?"))
+                st.markdown(
+                    f"""
+                    <div style="display:flex; justify-content:space-between; align-items:center;
+                                padding:12px 16px; margin:6px 0; border-radius:10px;
+                                background:#1e2a38; border-left:4px solid #f5b041;">
+                      <div style="font-size:18px; font-weight:bold; color:#f5b041;">
+                        {emoji} {nom_p}
+                      </div>
+                      <div style="font-size:16px; color:#bbb;">{desc}</div>
+                      <div style="font-size:22px; font-weight:bold; color:#2ecc71;">
+                        {heure}
+                      </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
         
 

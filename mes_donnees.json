@@ -59,11 +59,12 @@
     },
     "cache_asma": null,
     "position_actuelle": {
-        "lat": 35.612,
-        "lon": 10.055,
-        "ville": "Reqada (Kairouan Sud), Kairouan",
-        "pays": "Tunisie",
-        "fuseau": "Local"
+        "lat": 36.1353,
+        "lon": 10.3808,
+        "ville": "Enfidha",
+        "region": "Sousse Governorate",
+        "pays": "TN",
+        "fuseau": "Africa/Tunis"
     },
     "notifications": {
         "actif": true,
