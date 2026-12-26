@@ -1,87 +1,9 @@
-# ===== DONNÉES GÉOGRAPHIQUES : AFRIQUE + EUROPE =====
-from tunisia_date import TUNISIE 
+# -*- coding: utf-8 -*-
+from tunisia_data import TUNISIE
+
+# ===== AFRIQUE (Tunisie vient de tunisia_data.py) =====
 AFRIQUE = {
-    "Tunisie": {
-        "Kairouan": {
-            "Reqada (Kairouan Sud)": (35.6120, 10.0550),
-            "Kairouan Nord": (35.6950, 10.0800),
-            "Kairouan Sud": (35.6000, 10.1000),
-            "Sbikha": (35.9333, 10.0167),
-            "Oueslatia": (35.8500, 9.9833),
-            "Haffouz": (35.6333, 9.6833),
-            "Hajeb El Ayoun": (35.3833, 9.5333),
-            "Bouhajla": (35.4333, 10.0833),
-            "Chrarda": (35.5167, 10.0167),
-            "Nasrallah": (35.3167, 9.8167),
-            "Ain Jloul": (35.5167, 9.9333),
-            "Menzel Mehiri": (35.4167, 9.9167),
-            "Chebika": (35.6167, 9.9000),
-        },
-        "Tunis": {
-            "Tunis Centre": (36.8065, 10.1815),
-            "Bab Bhar": (36.8000, 10.1800),
-            "El Menzah": (36.8400, 10.1800),
-            "La Marsa": (36.8782, 10.3247),
-            "Le Bardo": (36.8092, 10.1406),
-            "Ariana": (36.8625, 10.1956),
-            "Ben Arous": (36.7531, 10.2189),
-            "Manouba": (36.8101, 10.0863),
-        },
-        "Sousse": {
-            "Sousse Ville": (35.8256, 10.6369),
-            "Hammam Sousse": (35.8604, 10.6038),
-            "Msaken": (35.7294, 10.5808),
-            "Kalaa Kebira": (35.8714, 10.5347),
-            "Kalaa Sghira": (35.8167, 10.5667),
-            "Enfidha": (36.1353, 10.3808),
-            "Sidi Bou Ali": (35.9564, 10.4722),
-        },
-        "Sfax": {
-            "Sfax Ville": (34.7406, 10.7603),
-            "Sakiet Ezzit": (34.8000, 10.7600),
-            "Sakiet Eddaier": (34.7833, 10.7667),
-            "Thyna": (34.6667, 10.7167),
-            "Mahres": (34.5333, 10.5000),
-            "Kerkennah": (34.7000, 11.2000),
-        },
-        "Monastir": {
-            "Monastir": (35.7770, 10.8262),
-            "Moknine": (35.6333, 10.9000),
-            "Jemmal": (35.6167, 10.7667),
-            "Ksar Hellal": (35.6500, 10.8833),
-        },
-        "Mahdia": {
-            "Mahdia": (35.5047, 11.0622),
-            "Ksour Essef": (35.4167, 11.0333),
-            "El Jem": (35.3000, 10.7167),
-            "Chebba": (35.2372, 11.1150),
-        },
-        "Nabeul": {
-            "Nabeul": (36.4513, 10.7357),
-            "Hammamet": (36.4000, 10.6167),
-            "Kelibia": (36.8475, 11.0939),
-            "Korba": (36.5786, 10.8586),
-        },
-        "Bizerte": {
-            "Bizerte": (37.2746, 9.8739),
-            "Menzel Jemil": (37.2333, 9.9167),
-            "Mateur": (37.0400, 9.6650),
-            "Ras Jebel": (37.2167, 10.1167),
-        },
-        "Beja": {"Beja": (36.7256, 9.1817), "Medjez El Bab": (36.6497, 9.6044), "Testour": (36.5500, 9.4500)},
-        "Jendouba": {"Jendouba": (36.5011, 8.7803), "Tabarka": (36.9544, 8.7581), "Ain Draham": (36.7833, 8.6833)},
-        "Le Kef": {"Le Kef": (36.1742, 8.7049), "Dahmani": (35.9333, 8.8333), "Tajerouine": (35.8833, 8.5500)},
-        "Siliana": {"Siliana": (36.0849, 9.3747), "Makthar": (35.8500, 9.2000)},
-        "Zaghouan": {"Zaghouan": (36.4029, 10.1429), "El Fahs": (36.3667, 9.9000), "Nadhour": (36.1167, 10.1000)},
-        "Gafsa": {"Gafsa": (34.4250, 8.7842), "Metlaoui": (34.3167, 8.4000), "Redeyef": (34.3833, 8.1500)},
-        "Tozeur": {"Tozeur": (33.9197, 8.1335), "Nefta": (33.8833, 7.8833), "Degache": (33.9833, 8.2000)},
-        "Kebili": {"Kebili": (33.7044, 8.9690), "Douz": (33.4667, 9.0167), "Souk Lahad": (33.6167, 8.9000)},
-        "Gabes": {"Gabes": (33.8815, 10.0982), "Mareth": (33.6167, 10.2833), "El Hamma": (33.8833, 9.8000)},
-        "Medenine": {"Medenine": (33.3549, 10.5055), "Djerba (Houmt Souk)": (33.8756, 10.8576), "Zarzis": (33.5039, 11.1122)},
-        "Tataouine": {"Tataouine": (32.9297, 10.4518), "Ghomrassen": (33.0667, 10.3333), "Remada": (32.3167, 10.3833)},
-        "Kasserine": {"Kasserine": (35.1676, 8.8365), "Sbeitla": (35.2333, 9.1167), "Thala": (35.5667, 8.6667)},
-        "Sidi Bouzid": {"Sidi Bouzid": (35.0382, 9.4849), "Jelma": (35.2667, 9.4333), "Regueb": (34.8500, 9.7833)},
-    },
+    "Tunisie": TUNISIE,
     "Algérie": {"Alger": {"Alger": (36.7538, 3.0588)}, "Oran": {"Oran": (35.6971, -0.6308)}, "Constantine": {"Constantine": (36.3650, 6.6147)}, "Annaba": {"Annaba": (36.9000, 7.7667)}},
     "Maroc": {"Rabat": {"Rabat": (34.0209, -6.8416)}, "Casablanca": {"Casablanca": (33.5731, -7.5898)}, "Marrakech": {"Marrakech": (31.6295, -7.9811)}, "Fès": {"Fès": (34.0331, -5.0003)}},
     "Libye": {"Tripoli": {"Tripoli": (32.8872, 13.1913)}, "Benghazi": {"Benghazi": (32.1167, 20.0667)}, "Misrata": {"Misrata": (32.3754, 15.0925)}},
@@ -99,6 +21,7 @@ AFRIQUE = {
     "Soudan": {"Khartoum": {"Khartoum": (15.5007, 32.5599)}},
 }
 
+# ===== EUROPE =====
 EUROPE = {
     "France": {
         "Île-de-France": {"Paris": (48.8566, 2.3522), "Versailles": (48.8014, 2.1301)},
@@ -121,15 +44,10 @@ EUROPE = {
     "Autriche": {"Vienne": {"Vienne": (48.2082, 16.3738)}},
     "Russie": {"Moscou": {"Moscou": (55.7558, 37.6173)}},
 }
-# ===== ASIE + AMÉRIQUES + OCÉANIE =====
 
+# ===== ASIE + AMÉRIQUES + OCÉANIE =====
 ASIE = {
-    "Arabie Saoudite": {
-        "La Mecque": {"Makkah": (21.4225, 39.8262)},
-        "Médine": {"Médine": (24.4672, 39.6111)},
-        "Riyad": {"Riyad": (24.7136, 46.6753)},
-        "Djeddah": {"Djeddah": (21.4858, 39.1925)},
-    },
+    "Arabie Saoudite": {"La Mecque": {"Makkah": (21.4225, 39.8262)}, "Médine": {"Médine": (24.4672, 39.6111)}, "Riyad": {"Riyad": (24.7136, 46.6753)}, "Djeddah": {"Djeddah": (21.4858, 39.1925)}},
     "Émirats Arabes Unis": {"Dubaï": {"Dubaï": (25.2048, 55.2708)}, "Abu Dhabi": {"Abu Dhabi": (24.4539, 54.3773)}},
     "Qatar": {"Doha": {"Doha": (25.2854, 51.5310)}},
     "Koweït": {"Koweït City": {"Koweït City": (29.3759, 47.9774)}},
@@ -181,7 +99,4 @@ MONDE = {
     "🌎 Amérique du Nord": AMERIQUE_NORD,
     "🌎 Amérique du Sud": AMERIQUE_SUD,
     "🌏 Océanie": OCEANIE,
-    
 }
-AFRIQUE["Tunisie"] = TUNISIE
-MONDE["🌍 Afrique"] = AFRIQUE
